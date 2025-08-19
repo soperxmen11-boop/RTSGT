@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fruit Basket Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Catch fruits, dodge bombs. Fast, mobile-friendly game." />
+</head>
+<body>
+  <div class="game-container">
+    <div class="header">
+      <h1>Fruit Basket Challenge</h1>
+      <div class="stats">
+        <div>Score: <span id="score">0</span></div>
+        <div>Lives: <span id="lives">3</span></div>
+        <div>Level: <span id="level">1</span></div>
+      </div>
+    </div>
+
+    <div class="game-screen">
+      <canvas id="gameCanvas" aria-label="Game canvas" role="img"></canvas>
+
+      <div id="startScreen" class="screen">
+        <h2>Fruit Basket Challenge</h2>
+        <p>Catch falling fruits to earn points. Avoid bombs to keep playing.</p>
+        <div class="instructions">
+          <h3>How to Play</h3>
+          <ul>
+            <li>Use ← → or A/D keys (or the touch buttons) to move the basket</li>
+            <li>🍎 +10, 🍌 +15, 🍇 +20 — 💣 loses 1 life</li>
+            <li>Level up every 100 points — items fall faster and spawn quicker</li>
+          </ul>
+        </div>
+        <button id="startBtn" class="btn">Start Game</button>
+      </div>
+
+      <div id="gameOverScreen" class="screen" hidden>
+        <h2>Game Over!</h2>
+        <p>Your final score: <span id="finalScore">0</span></p>
+        <p>You reached level <span id="finalLevel">1</span></p>
+        <button id="restartBtn" class="btn">Play Again</button>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Touch controls">
+      <button class="control-btn" id="leftBtn" aria-label="Move left">←</button>
+      <button class="control-btn" id="rightBtn" aria-label="Move right">→</button>
+    </div>
+
+    <div class="footer">Move quickly and catch as many fruits as you can!</div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
